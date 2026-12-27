@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SubSentry | Subscription Manager</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">Sub<span>Sentry</span></div>
+        <nav>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('summary') }}">Expense Summary</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <p class="tagline">SMART SUBSCRIPTION MANAGEMENT</p>
+            <h1>Take Control of Your <span>Subscriptions.</span></h1>
+            <p class="description">
+                Track recurring payments, understand your spending
+                and identify subscriptions that are costing you more.
+            </p>
+        </section>
+
+        <section class="form-card">
+            <h2>Add a Subscription</h2>
+            <p class="form-description">
+                Enter your subscription details below.
+            </p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            {% for category, message in messages %}
+            <div class="alert {{ category }}">
+                {{ message }}
+            </div>
+            {% endfor %}
+            {% endif %}
+            {% endwith %}
+
+            <form action="{{ url_for('add_subscription') }}" method="POST">
+
+                <div class="form-group">
+                    <label for="name">Subscription Name</label>
+                    <input type="text" id="name" name="name" placeholder="Example: Netflix, Spotify" maxlength="60"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="amount">Payment Amount (₹)</label>
+                    <input type="number" id="amount" name="amount" placeholder="Enter amount" min="0.01" step="0.01"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="frequency">Billing Frequency</label>
+                    <select id="frequency" name="frequency" required>
+                        <option value="">Select frequency</option>
+                        <option value="monthly">Monthly</option>
+                        <option value="yearly">Yearly</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Add Subscription
+                </button>
+
+            </form>
+
+            <a href="{{ url_for('summary') }}" class="summary-link">
+                View Expense Summary →
+            </a>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>SubSentry © 2026 | Smart Subscription Expense Management</p>
+    </footer>
+
+</body>
+
+</html>
